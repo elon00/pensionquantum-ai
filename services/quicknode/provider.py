@@ -1,7 +1,7 @@
 # QuickNode Multichain RPC Provider & Failover Engine
 # Canonical Docs: https://www.quicknode.com/docs
-import json
 import time
+
 
 class QuickNodeProvider:
     def __init__(self, network="solana-mainnet", primary_url=None, fallback_url=None):

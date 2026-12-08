@@ -1,5 +1,6 @@
 import sys
 
+
 def test_pension_reality():
     print("[RUNNING] PensionQuantum AI Stylus Reality Gates...")
     with open("src/lib.rs", "r") as f:

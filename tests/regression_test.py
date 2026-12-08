@@ -1,14 +1,15 @@
 # Automated Regression Test Harness
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 def run_regression_test():
     print("[REGRESSION TEST] Guarding against historical bugs & invariant regressions...")
     try:
-        from services.tokenomics.uncapped_launchpad import UncappedTokenomicsEngine
         from services.ai_agentics.agent_router import AIAgentRouter
         from services.pqc.hybrid_pqc_verifier import HybridPQCVerifier
+        from services.tokenomics.uncapped_launchpad import UncappedTokenomicsEngine
 
         # Regression 1: Uncapped mint exceeding annual cap must be capped
         tok = UncappedTokenomicsEngine(initial_supply=100_000_000, max_annual_inflation_bps=250)
@@ -28,7 +29,7 @@ def run_regression_test():
         print("  -> Regression Test: 0 historical regressions found across all invariants.")
         return True
     except Exception as e:
-        print(f"  -> REGRESSION TEST FAILED: {str(e)}")
+        print(f"  -> REGRESSION TEST FAILED: {e!s}")
         return False
 
 if __name__ == "__main__":

@@ -1,14 +1,15 @@
 # Automated Smoke Test Harness (< 5s Execution)
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 def run_smoke_test():
     print("[SMOKE TEST] Verifying critical path availability...")
     try:
+        from services.conway.automaton_engine import ConwayAutomatonEngine
         from services.quicknode.provider import QuickNodeProvider
         from services.x402.bazaar_gateway import X402BazaarGateway
-        from services.conway.automaton_engine import ConwayAutomatonEngine
 
         # QuickNode health
         qn = QuickNodeProvider()
@@ -28,7 +29,7 @@ def run_smoke_test():
         print("  -> Smoke Test: All services reachable and initialized.")
         return True
     except Exception as e:
-        print(f"  -> SMOKE TEST FAILED: {str(e)}")
+        print(f"  -> SMOKE TEST FAILED: {e!s}")
         return False
 
 if __name__ == "__main__":
