@@ -2,6 +2,7 @@
 # Implementation: Conway's Game of Life with checkpoint hashing
 import hashlib
 
+
 class ConwayAutomatonEngine:
     def __init__(self, width=16, height=16):
         self.width = width
@@ -17,9 +18,7 @@ class ConwayAutomatonEngine:
             for x in range(self.width):
                 neighbors = self._count_neighbors(x, y)
                 current = self.grid[y * self.width + x]
-                if current == 1 and (neighbors == 2 or neighbors == 3):
-                    next_grid[y * self.width + x] = 1
-                elif current == 0 and neighbors == 3:
+                if current == 1 and (neighbors == 2 or neighbors == 3) or current == 0 and neighbors == 3:
                     next_grid[y * self.width + x] = 1
         self.grid = next_grid
         return self.get_state_hash()

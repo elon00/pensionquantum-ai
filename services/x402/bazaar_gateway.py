@@ -1,9 +1,10 @@
 # x402 Protocol & Bazaar Discovery Gateway
 # Specification: https://github.com/x402-foundation/x402
-import uuid
-import time
 import base64
 import json
+import time
+import uuid
+
 
 class X402BazaarGateway:
     def __init__(self, resource_id: str, price_base_units: str, recipient: str, network: str = "base"):
@@ -39,4 +40,4 @@ class X402BazaarGateway:
                 return False, "Invalid transaction hash format"
             return True, "Payment verified"
         except Exception as e:
-            return False, f"Proof decode failed: {str(e)}"
+            return False, f"Proof decode failed: {e!s}"

@@ -1,17 +1,18 @@
 # Automated Sanity Test Harness
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 import base64
 import json
-import time
+
 
 def run_sanity_test():
     print("[SANITY TEST] Validating single transactional lifecycle...")
     try:
-        from services.x402.bazaar_gateway import X402BazaarGateway
         from services.tokenomics.uncapped_launchpad import UncappedTokenomicsEngine
         from services.wallets.qr_multiconnect import QRMultiwalletEngine
+        from services.x402.bazaar_gateway import X402BazaarGateway
 
         # Test x402 payment proof verification
         gw = X402BazaarGateway("res_test", "500000", "0xTestVault")
@@ -38,7 +39,7 @@ def run_sanity_test():
         print("  -> Sanity Test: Single-quote, single-mint, and payment flow verified.")
         return True
     except Exception as e:
-        print(f"  -> SANITY TEST FAILED: {str(e)}")
+        print(f"  -> SANITY TEST FAILED: {e!s}")
         return False
 
 if __name__ == "__main__":

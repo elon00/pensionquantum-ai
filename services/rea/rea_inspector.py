@@ -2,6 +2,7 @@
 # Upstream: https://github.com/morluto/rea.git
 import os
 
+
 class REAInspector:
     def __init__(self, target_dir="."):
         self.target = target_dir
